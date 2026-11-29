@@ -20,7 +20,7 @@ library(lpSolve)
 # common one: Sweep for offense, 3-1 to 3-1 for defense. the drop_na at the end throws out the few rows
 # missing quarter, trap, etc. so glm and model.matrix see the same rows (without it the matrix build
 # errors on a row mismatch).
-dat <- read_csv("C:/Users/afont/Downloads/corners_cleaned.csv", na = c("", "NA")) %>% #this is what I called the csv, change it to your path!
+dat <- read_csv("corners_cleaned.csv", na = c("", "NA")) %>% #this is what I called the csv, change it to your path!
   filter(observation_status == "complete", elo_match_status == "matched") %>%
   filter(!is.na(call), !is.na(defence), !is.na(is_goal)) %>%
   # Error is a failed insertion and Other is a bucket, neither is a call the offense picks, so they go before anything is built
