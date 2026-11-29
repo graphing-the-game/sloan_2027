@@ -6,7 +6,7 @@
 # reads the csv path and scheme from the command line. in rstudio there are no args so it falls back to
 # corners.csv and 'final'.
 args   <- commandArgs(trailingOnly = TRUE)
-csv    <- if (length(args) >= 1) args[1] else "C:/Users/afont/Downloads/corners_cleaned.csv"
+csv    <- if (length(args) >= 1) args[1] else "corners_cleaned.csv" # change this to data file if needed
 scheme <- if (length(args) >= 2) args[2] else "final"
 
 # lookup for the 'final' scheme. the defence column is 'initial to final', this maps each one to the formation
