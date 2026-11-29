@@ -1,5 +1,4 @@
 # same analysis as corners_logit_vs_nash.R, but defences can be coarsened to the final formation
-# usage: Rscript corners_logit_vs_nash_final_def.R <path to corners.csv> [final|orig]
 # final (default): 3-1 to 3-1 and 2-2 to 3-1 (+reverse) -> 3-1, 3-1 to 3-1 reverse -> 3-1 reverse,
 #                  3-1 to 2-2 and 2-2 to 2-2 (low/high) -> 2-2
 
