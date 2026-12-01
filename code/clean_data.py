@@ -30,7 +30,7 @@ DEFS = ['3-1', '3-1 reverse', '2-2', 'Double runner']
 
 
 def load_and_clean():
-    df = pd.read_excel(DATA / 'corner_data_anonymization_review.xlsx', sheet_name='Collaborator Data')
+    df = pd.read_csv(DATA / 'corner_data_staff_share_final_2025_2026.csv')
     n_raw = len(df)
 
     #drop missing and non strategic rows

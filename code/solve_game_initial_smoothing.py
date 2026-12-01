@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from scipy.optimize import linprog
 
 from clean_data import DATA, OUTPUT, DEFS
+from word_tables import save_table
 
 #laplace smoothing so sparse cells dont blow up, we report a table for each
 ALPHAS = [0.2]
@@ -52,6 +53,12 @@ def mix_cell(labels, mix):
     return r"\begin{tabular}[t]{@{}l@{}} " + r" \\ ".join(lines) + r" \end{tabular}"
 
 
+#the same mix as plain lines for a word table
+def mix_lines(labels, mix):
+    return [f"{SHORT.get(labels[i], labels[i])} {mix[i] * 100:.1f}%"
+            for i in np.argsort(-mix) if mix[i] > 0.0005]
+
+
 #solve the game for one alpha and build its latex table
 def make_table(goals, counts, calls, obs_off, obs_def, alpha):
     P = (goals + alpha) / (counts + 2 * alpha)
@@ -68,6 +75,19 @@ def make_table(goals, counts, calls, obs_off, obs_def, alpha):
     same = r"\begin{tabular}[t]{@{}l@{}} (unchanged) \end{tabular}"
     goal_cells = [f"{rates[0] * 100:.1f}\\%"] + [
         f"{r * 100:.1f}\\% (${(r / rates[0] - 1) * 100:+.1f}\\%$)" for r in rates[1:]]
+
+    #same table as a word doc to paste into the paper
+    word_rates = [[f"{rates[0] * 100:.1f}%"]] + [
+        [f"{r * 100:.1f}% ({(r / rates[0] - 1) * 100:+.1f}%)"] for r in rates[1:]]
+    save_table(OUTPUT / f"results_table_alpha{str(alpha).replace('.', '')}.docx", 'Table 3.',
+               f'Nash equilibrium results with the payoff matrix estimated by Laplace smoothing (alpha = {alpha}). '
+               f'"Nash offense only" applies the offensive Nash mix against the observed defensive mix, and vice '
+               f'versa. Percentage changes are relative to the observed goal rate.',
+               [[''], ['Observed'], ['Nash offense only'], ['Nash defense only'], ['Nash equilibrium']],
+               [[['Offense'], mix_lines(calls, obs_off), mix_lines(calls, off_mix), ['(unchanged)'], mix_lines(calls, off_mix)],
+                [['Defense'], mix_lines(DEFS, obs_def), ['(unchanged)'], mix_lines(DEFS, def_mix), mix_lines(DEFS, def_mix)],
+                [['Goal rate']] + word_rates],
+               [0.85, 1.4, 1.3, 1.45, 1.5], center=False)
 
     return "\n".join([
         r"\begin{table}[h]",
