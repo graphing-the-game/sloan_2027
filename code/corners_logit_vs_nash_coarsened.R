@@ -1,11 +1,11 @@
-# same analysis as corners_logit_vs_nash.R, but defences can be coarsened to the final formation
+
 # final (default): 3-1 to 3-1 and 2-2 to 3-1 (+reverse) -> 3-1, 3-1 to 3-1 reverse -> 3-1 reverse,
 #                  3-1 to 2-2 and 2-2 to 2-2 (low/high) -> 2-2
 
 # reads the csv path and scheme from the command line. in rstudio there are no args so it falls back to
 # corners.csv and 'final'.
 args   <- commandArgs(trailingOnly = TRUE)
-csv    <- if (length(args) >= 1) args[1] else "corners_cleaned.csv" # change this to data file if needed
+csv    <- if (length(args) >= 1) args[1] else "corners_cleaned.csv"
 scheme <- if (length(args) >= 2) args[2] else "final"
 
 # lookup for the 'final' scheme. the defence column is 'initial to final', this maps each one to the formation
